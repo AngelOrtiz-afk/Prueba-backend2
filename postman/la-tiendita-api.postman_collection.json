@@ -4,6 +4,10 @@
     "name": "La Tiendita API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{"key": "token", "value": "{{access_token}}", "type": "string"}]
+  },
   "variable": [
     {"key": "base_url", "value": "http://127.0.0.1:8000/api"},
     {"key": "username", "value": "usuario"},
@@ -12,6 +16,134 @@
     {"key": "venta_id", "value": ""}
   ],
   "item": [
+    {
+      "name": "Obtener JWT",
+      "request": {
+        "auth": {"type": "noauth"},
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"username\":\"{{username}}\",\"password\":\"{{password}}\"}"},
+        "url": "{{base_url}}/token/",
+        "description": "Usa un entorno local de Postman con username y password. Conserva sus valores locales. La clave de Google se configura en Django."
+      },
+      "event": [{
+        "listen": "test",
+        "script": {"type": "text/javascript", "exec": [
+          "pm.test('Emite access token', () => {",
+          "  pm.response.to.have.status(200);",
+          "  const access = pm.response.json().access;",
+          "  pm.expect(access).to.be.a('string');",
+          "  pm.environment.set('access_token', access);",
+          "});"
+        ]}
+      }]
+    },
+    {
+      "name": "Análisis con Gemini",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{}"},
+        "url": "{{base_url}}/resumen/analisis/",
+        "description": "Requiere un JWT y una clave Gemini configurada en Django. Envía un objeto vacío para todo el historial o fecha_desde y fecha_hasta en formato AAAA-MM-DD. Ejecuta una vez para conservar cuota. Los errores 429, 502, 503 y 504 indican límite, fallo de respuesta, falta de acceso o timeout."
+      },
+      "event": [{
+        "listen": "test",
+        "script": {"type": "text/javascript", "exec": [
+          "pm.test('Devuelve un análisis estructurado', () => {",
+          "  pm.response.to.have.status(200);",
+          "  const analisis = pm.response.json();",
+          "  ['ventas', 'inventario', 'stock_bajo'].forEach(campo => pm.expect(analisis[campo]).to.be.a('string').and.not.empty);",
+          "  pm.expect(analisis.reposicion).to.be.an('array');",
+          "  analisis.reposicion.forEach(fila => pm.expect(fila).to.have.keys('producto_id', 'producto', 'stock_actual', 'unidades_sugeridas', 'prioridad', 'motivo'));",
+          "});"
+        ]}
+      }]
+    },
+    {
+      "name": "Análisis con fechas inválidas",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"fecha_desde\":\"2026-07-02\",\"fecha_hasta\":\"2026-07-01\"}"},
+        "url": "{{base_url}}/resumen/analisis/"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {"type": "text/javascript", "exec": ["pm.test('Rechaza el rango invertido', () => pm.response.to.have.status(400));"]}
+      }]
+    },
+    {
+      "name": "Análisis sin JWT",
+      "request": {
+        "auth": {"type": "noauth"},
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{}"},
+        "url": "{{base_url}}/resumen/analisis/"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {"type": "text/javascript", "exec": ["pm.test('Requiere JWT', () => pm.response.to.have.status(401));"]}
+      }]
+    },
+    {
+      "name": "Análisis con JWT inválido",
+      "request": {
+        "method": "POST",
+        "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "token-invalido-para-prueba", "type": "string"}]},
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{}"},
+        "url": "{{base_url}}/resumen/analisis/",
+        "description": "Verifica el rechazo antes de consultar al proveedor."
+      },
+      "event": [{
+        "listen": "test",
+        "script": {"type": "text/javascript", "exec": ["pm.test('Rechaza el JWT inválido', () => pm.response.to.have.status(401));"]}
+      }]
+    },
+    {
+      "name": "Métricas del negocio",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+        },
+        "url": "{{base_url}}/resumen/",
+        "description": "Define access_token en el entorno de Postman con un JWT obtenido en /api/token/. Puedes añadir fecha_desde y fecha_hasta en formato AAAA-MM-DD."
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Devuelve indicadores y series con JWT', () => {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json()).to.have.keys('indicadores', 'ventas_por_fecha', 'productos_mas_vendidos', 'stock_disponible', 'stock_bajo', 'ultimas_ventas');",
+            "});"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Métricas con fechas inválidas",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+        },
+        "url": "{{base_url}}/resumen/?fecha_desde=2026-07-02&fecha_hasta=2026-07-01"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": ["pm.test('Rechaza el rango invertido', () => pm.response.to.have.status(400));"]
+        }
+      }]
+    },
     {
       "name": "Listar productos",
       "request": {
@@ -25,10 +157,6 @@
       "request": {
         "method": "POST",
         "header": [{"key": "Content-Type", "value": "application/json"}],
-        "auth": {"type": "basic", "basic": [
-          {"key": "username", "value": "{{username}}", "type": "string"},
-          {"key": "password", "value": "{{password}}", "type": "string"}
-        ]},
         "body": {"mode": "raw", "raw": "{\"nombre\":\"Producto Postman\",\"descripcion\":\"Demo\",\"precio\":100,\"stock\":10,\"activo\":true}"},
         "url": "{{base_url}}/productos/"
       },
@@ -42,10 +170,6 @@
       "request": {
         "method": "POST",
         "header": [{"key": "Content-Type", "value": "application/json"}],
-        "auth": {"type": "basic", "basic": [
-          {"key": "username", "value": "{{username}}", "type": "string"},
-          {"key": "password", "value": "{{password}}", "type": "string"}
-        ]},
         "body": {"mode": "raw", "raw": "{\"cliente\":\"Cliente Postman\",\"detalles\":[{\"producto\":{{producto_id}},\"cantidad\":2}]}"},
         "url": "{{base_url}}/ventas/"
       },
@@ -59,10 +183,6 @@
       "request": {
         "method": "GET",
         "header": [],
-        "auth": {"type": "basic", "basic": [
-          {"key": "username", "value": "{{username}}", "type": "string"},
-          {"key": "password", "value": "{{password}}", "type": "string"}
-        ]},
         "url": "{{base_url}}/productos/{{producto_id}}/"
       }
     },
@@ -71,10 +191,6 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "auth": {"type": "basic", "basic": [
-          {"key": "username", "value": "{{username}}", "type": "string"},
-          {"key": "password", "value": "{{password}}", "type": "string"}
-        ]},
         "url": "{{base_url}}/ventas/{{venta_id}}/"
       },
       "event": [{"listen": "test", "script": {"exec": [

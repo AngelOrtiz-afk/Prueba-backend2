@@ -7,3 +7,6 @@ markdown==3.11.2
 django-filter==26.2
 djangorestframework-simplejwt==5.5.1
 django-cors-headers==4.9.0
+google-genai==2.34.0
+httpx==0.29.0
+pydantic==2.14.4
