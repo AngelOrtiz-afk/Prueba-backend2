@@ -1,0 +1,58 @@
+La Tiendita | Evidencia de producción | 10 de diciembre de 2026
+Equipo de Vercel: teamrocket4
+
+Backend: https://prueba-backend2.vercel.app
+Despliegue: dpl_CPdaBiWv1T5mNXNgu355VLcrRZsx (READY)
+El build de Vercel usó Python 3.12 y Django 6.1.1. El log registró
+"Running collectstatic..." y "Build Completed in /vercel/output".
+
+Frontend: https://tiendita-client-jlt1.vercel.app
+Despliegue: dpl_7GNnvRnyD4ZR66eSXnf2M6aV9X7w (READY)
+VITE_API_URL en Production: https://prueba-backend2.vercel.app/api
+El primer build falló con ERR_PNPM_OUTDATED_LOCKFILE porque faltaba
+chart.js en el lockfile de pnpm. Vercel compiló el reintento con npm ci.
+
+Solicitudes públicas posteriores a la revocación selectiva del bypass:
+GET /cuentas/login/                     200  ggcgj-1796947852800-72c845ae755e
+GET /static/css/site.b1d936cf1b23.css     200  plx29-1796947853123-6c0a5e6af0cf
+GET /api/health/                        200  mgsz9-1796947853292-949045be22ca
+GET /api/productos/ sin token           401  nzc4d-1796947853588-fca26840c62c
+GET /api/ventas/ sin token              401  ggcgj-1796947853905-1ee5c826b98e
+GET /api/resumen/ sin token             401  nxnj4-1796947854208-e480696339a7
+OPTIONS /api/token/                     200  5vpnc-1796947854547-a86a3175eeaa
+POST /api/token/ con usuario inexistente 401 jpwdf-1796947854848-94ef0794281b
+El preflight y el POST devolvieron Access-Control-Allow-Origin para el
+frontend público. El POST alcanzó la autenticación respaldada por PostgreSQL.
+Vercel Authentication conservó la misma configuración tras la revocación.
+
+Frontend publicado:
+GET /login                          200  jrcx7-1796947833626-089f483b59af
+GET /assets/index--TdPdGaP.js        200  plx29-1796947834125-6832087748e0
+El bundle contiene la URL pública de la API y el cliente de /resumen/.
+No contiene referencias a localhost:8000 o 127.0.0.1:8000 como URL.
+
+Prueba en Chrome con sandbox:
+El formulario publicado mostró el rechazo real de un login inválido con CORS.
+Con una respuesta de resumen sintética, el bundle publicado dibujó cuatro
+gráficos. Aplicar una fecha envió una nueva consulta y cambió el total de 5 a 2.
+La prueba sintética no consultó datos privados ni alteró producción.
+
+Pruebas locales previas al despliegue:
+39 pruebas de Django con base temporal en memoria y 1 prueba de frontend pasaron.
+La validación de Vite rechazó una URL inválida para Production.
+La inspección del paquete confirmó la inclusión de los cambios de evaluación 4
+y la exclusión de .env, la base local y los estáticos generados localmente.
+
+Prueba autenticada en Chrome con una cuenta existente:
+[Detalle de autenticación omitido]
+GET /api/resumen/                       200  95fcq-1796948212047-61814f203b68
+GET /api/resumen/?fecha_desde=2026-12-01  200  488qv-1796948212676-b379426f35aa
+GET /api/productos/                     200  95fcq-1796948213274-735544085da5
+GET /api/ventas/                        200  95fcq-1796948213864-87155f9438fe
+POST /api/token/refresh/                200  nzmsg-1796948214326-e69d101ad699
+GET /api/productos/ con JWT renovado    200  488qv-1796948214813-c93286d08dce
+Se renderizaron cuatro gráficos con datos reales y se comprobó la
+actualización del resumen al aplicar un filtro de fecha.
+No se registraron credenciales, tokens ni contenido de los datos consultados.
+No se crearon usuarios ni datos de prueba en Supabase. No se ejecutaron
+migraciones.

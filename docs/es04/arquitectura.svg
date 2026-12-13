@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-labelledby="title description">
+  <title id="title">Arquitectura de La Tiendita</title>
+  <desc id="description">React se comunica con Django REST mediante HTTPS y JWT. Django consulta PostgreSQL en Supabase. El servicio de análisis envía agregados a Gemini y valida la respuesta. Chart.js renderiza los datos en React.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#36566c"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #142f42; }
+      .heading { font-size: 38px; font-weight: 700; }
+      .group { font-size: 21px; font-weight: 700; }
+      .node { font-size: 21px; font-weight: 650; }
+      .detail { font-size: 16px; fill: #36566c; }
+      .arrow { fill: none; stroke: #36566c; stroke-width: 2; marker-end: url(#arrow); }
+      .both { marker-start: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="600" fill="#f7f9fc"/>
+  <text x="48" y="67" class="heading">Arquitectura de La Tiendita</text>
+  <rect x="48" y="113" width="286" height="416" rx="16" fill="#eaf4ff" stroke="#96bce0"/>
+  <rect x="416" y="113" width="414" height="416" rx="16" fill="#e7f5ee" stroke="#89bca4"/>
+  <rect x="929" y="113" width="303" height="416" rx="16" fill="#f0edfa" stroke="#b9add4"/>
+  <text x="70" y="153" class="group">Cliente en Vercel</text>
+  <text x="440" y="153" class="group">Backend en Vercel</text>
+  <text x="953" y="153" class="group">Servicios externos</text>
+  <g fill="#fff" stroke="#bfccd7">
+    <rect x="71" y="182" width="240" height="84" rx="12"/>
+    <rect x="71" y="328" width="240" height="84" rx="12"/>
+    <rect x="441" y="182" width="364" height="84" rx="12"/>
+    <rect x="441" y="309" width="364" height="74" rx="12"/>
+    <rect x="441" y="427" width="364" height="74" rx="12"/>
+    <rect x="953" y="309" width="255" height="74" rx="12"/>
+    <rect x="953" y="427" width="255" height="74" rx="12"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="191" y="216" class="node">React y Vite</text>
+    <text x="191" y="243" class="detail">Formularios y filtros</text>
+    <text x="191" y="362" class="node">Chart.js</text>
+    <text x="191" y="389" class="detail">Cuatro gráficos dinámicos</text>
+    <text x="623" y="216" class="node">Django REST</text>
+    <text x="623" y="243" class="detail">JWT, permisos y CORS</text>
+    <text x="623" y="340" class="node">Consultas y métricas</text>
+    <text x="623" y="364" class="detail">Ventas e inventario</text>
+    <text x="623" y="458" class="node">Servicio de análisis</text>
+    <text x="623" y="482" class="detail">SDK, esquema JSON y tiempo de espera</text>
+    <text x="1080" y="340" class="node">Supabase</text>
+    <text x="1080" y="364" class="detail">PostgreSQL</text>
+    <text x="1080" y="458" class="node">Gemini Developer API</text>
+    <text x="1080" y="482" class="detail">Análisis y sugerencias</text>
+    <text x="376" y="195" class="detail">HTTPS</text>
+    <text x="376" y="215" class="detail">JWT · JSON</text>
+    <text x="879" y="333" class="detail">TLS</text>
+    <text x="879" y="451" class="detail">HTTPS</text>
+  </g>
+  <path class="arrow both" d="M315 232H437"/>
+  <path class="arrow" d="M191 270V324"/>
+  <path class="arrow" d="M523 270V305"/>
+  <path class="arrow" d="M734 270H817V410H734V423"/>
+  <path class="arrow" d="M623 387V423"/>
+  <text x="638" y="407" class="detail">Agregados</text>
+  <path class="arrow both" d="M809 350H949"/>
+  <path class="arrow both" d="M809 468H949"/>
+  <text x="48" y="566" class="detail">Django envía agregados y referencias temporales a Gemini, valida la respuesta y vincula las sugerencias con los productos.</text>
+</svg>

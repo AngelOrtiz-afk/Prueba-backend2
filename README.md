@@ -8,6 +8,20 @@ a identificar faltantes de inventario. Los gráficos permiten explorar el perío
 Gemini complementa ese flujo con un análisis de las métricas y sugerencias de
 reposición que el usuario puede revisar antes de decidir una compra.
 
+## Usuarios y permisos
+
+El sistema está pensado para el personal que gestiona el inventario y las ventas
+de la tienda. Las vistas web de Django requieren sesión. La API exige JWT para
+productos, ventas, métricas y análisis. Cualquier usuario autenticado de la API
+puede operar sobre los recursos del negocio. La API carece de roles diferenciados
+por función y de permisos por registro. El acceso al panel Django Admin requiere
+una cuenta activa con acceso de personal y se rige por los permisos estándar de
+Django. El endpoint de salud es público.
+
+En Postman, selecciona un entorno privado y completa `username` y `password`
+localmente antes de solicitar un JWT. La colección se distribuye con ambos campos
+vacíos.
+
 ## Arquitectura
 
 ```mermaid
@@ -30,9 +44,10 @@ flowchart LR
     Service <-->|"HTTPS · clave del backend · JSON validado en Django"| AI["Gemini Developer API"]
 ```
 
+[Diagrama SVG para la presentación](docs/es04/arquitectura.svg) · [Evidencias y pruebas](docs/es04/README.md)
+
 Los nombres y las referencias de base de datos se vinculan en Django.
 El cliente solo envía filtros y JWT. CORS admite el origen de la aplicación.
-El acceso a los recursos se controla en la API mediante JWT y permisos.
 La cuenta de prueba se facilita por un canal privado autorizado por el equipo.
 
 Se utilizó IA generativa como apoyo para implementar, depurar, probar y

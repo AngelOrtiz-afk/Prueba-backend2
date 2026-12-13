@@ -10,8 +10,8 @@
   },
   "variable": [
     {"key": "base_url", "value": "http://127.0.0.1:8000/api"},
-    {"key": "username", "value": "usuario"},
-    {"key": "password", "value": "contraseña"},
+    {"key": "username", "value": ""},
+    {"key": "password", "value": ""},
     {"key": "producto_id", "value": ""},
     {"key": "venta_id", "value": ""}
   ],

@@ -1,0 +1,109 @@
+La Tiendita | Evaluación Sumativa 4 de TI3041 | 10 de diciembre de 2026
+
+DESPLIEGUES
+Backend: https://prueba-backend2.vercel.app
+Vercel: dpl_4SyU3ALvEivye94Yc1yfqxaXq1x2 (READY)
+El build registró Python 3.12, Django 6.1.1, "Running collectstatic..."
+y "Build Completed in /vercel/output".
+Frontend: https://tiendita-client-jlt1.vercel.app
+Vercel: dpl_5HUGMoGMChefFjTEfZkB4Asoz6vx (READY)
+El build utilizó npm ci y Vite. El bundle público contiene el endpoint de
+análisis y la URL HTTPS de la API. Se comprobó la ausencia de la URL de
+localhost y del nombre de la variable de la clave de Google en el bundle.
+Los paquetes de despliegue excluyeron .env, datos locales y artefactos.
+
+EVIDENCIA PÚBLICA
+GET /cuentas/login/                      200  mx6z6-1796949553851-fbd661c5d4fa
+GET /static/css/site.b1d936cf1b23.css      200  mx6z6-1796949554589-db7b3a9a3c8e
+GET /api/health/                          200  gscw6-1796949554997-c7025372d265
+OPTIONS /api/resumen/analisis/             200  5llcj-1796949555470-280a3440014f
+POST /api/resumen/analisis/ sin JWT        401  7kkg5-1796949555936-fb988679a4ee
+POST /api/resumen/analisis/ JWT inválido   401  4fz94-1796949683019-530c490c65dc
+GET frontend /login                       200  9hn2p-1796949682420-2d4e017ce870
+GET frontend /assets/index-BUaDVNO4.js     200  vlqgm-1796949682743-283b2b313848
+El preflight CORS autorizó el origen del frontend publicado.
+Un origen distinto no recibió Access-Control-Allow-Origin
+(solicitud ggcgj-1796949763767-4c3e525f1ad6).
+Productos, ventas y resumen devolvieron 401 Bearer sin JWT.
+
+PRUEBA AUTENTICADA EN CHROME CON DATOS REALES
+[Detalle de autenticación omitido]
+GET /api/productos/                      200  5hghg-1796949934975-cbd9d01b3f37
+GET /api/ventas/                         200  9hn2p-1796949935537-f8531f68e5de
+GET /api/resumen/                        200  q6z95-1796949936123-deb15c0c301e
+GET /api/resumen/?fecha_desde=2026-12-01  200  cx49s-1796949937138-d7c683f44c35
+POST /api/resumen/analisis/              200  4s5br-1796949937592-047558edef02
+POST /api/resumen/analisis/ fechas invertidas: 400 con error de campo.
+El POST exitoso usó la fecha aplicada. El JSON pasó la validación y el
+panel mostró ventas, inventario y stock bajo. El período seleccionado
+devolvió una lista vacía de sugerencias. La prueba real local con todo el
+historial había devuelto una sugerencia vinculada a un producto.
+Se verificaron cuatro gráficos con datos reales y modo oscuro a 375 px.
+El ancho del documento fue 360 px antes y después de generar el análisis.
+La captura es04-grafico-ventas.png muestra únicamente ventas agregadas.
+
+PRUEBAS LOCALES
+47 pruebas Django, incluidas ocho de Gemini, con base efímera en memoria.
+Pasaron pip check, la validación JSON de la colección y npm test (una prueba).
+El build Vite pasó con una advertencia no bloqueante por el tamaño de un chunk.
+Se automatizaron esquema inválido, ausencia de clave, 401, 429, 502, 503 y
+504 usando respuestas controladas. Se conservaron las pruebas de CRUD.
+
+ARQUITECTURA Y GUION DE DEMOSTRACIÓN
+React y Chart.js solicitan con JWT el resumen de Django REST. La API valida
+permisos y filtros y consulta PostgreSQL en Supabase. Bajo demanda, Django
+envía a Gemini agregados y referencias temporales. Valida el JSON y vincula
+las sugerencias con productos antes de devolverlas. El navegador recibe
+el resultado y conserva carga, error, filtros y modo oscuro.
+
+Para la demostración de 6 a 10 minutos: presentar el problema de la tienda,
+abrir la URL pública e iniciar sesión en privado, explorar los cuatro
+gráficos, generar un análisis, mostrar el endpoint y las reglas de datos,
+y explicar cuota, errores y decisiones. Ambos integrantes deben intervenir.
+
+PAUTA OFICIAL ES04-TI3041, ENTREGABLES
+1. Repositorios: código, instalación, dependencias y archivos de ejemplo
+   presentes. Cambios preparados para Git. Pendientes los commits con
+   contribuciones reales de ambos integrantes y la publicación de la entrega.
+2. README técnico: problema, usuario, características, arquitectura, endpoints,
+   variables, instalación, URLs y declaración de IA incluidos. Pendiente
+   acordar y facilitar al evaluador acceso de prueba por un canal privado.
+3. Evidencias: HTTP, resultados autenticados, logs de despliegue y captura
+   del gráfico incluidos. Incorporar una captura del panel Gemini en la
+   demostración del equipo.
+4. Pruebas: Postman incluye éxito y error de métricas y análisis.
+   Los fallos controlados del proveedor se cubren localmente.
+5. Diagrama: Mermaid en el README del backend con componentes, flujo y límites.
+6. Video o presentación con ambos integrantes: pendiente.
+7. Informe de valor de hasta tres páginas: pendiente de entrega. Usar el
+   flujo y la evidencia de este archivo y los límites descritos en los README.
+
+Las líneas elegidas son IA con datos del negocio y gráficos dinámicos.
+La línea de tiempo real y el uso de modelos 3D son opcionales en esta pauta.
+No se ejecutaron migraciones ni cambios a datos o usuarios.
+
+RÚBRICA DE LA PÁGINA 4, AUTOEVALUACIÓN TÉCNICA
+1. Continuidad ES03: verificada por JWT, CORS, lecturas públicas autenticadas
+   y suite de CRUD local.
+2. IA con utilidad y datos reales: verificada en producción.
+3. Gráficos con utilidad y datos reales: verificados en producción.
+4. Dos integraciones de extremo a extremo: verificadas desde Resumen.
+5. Seguridad y permisos: verificados por secretos fuera del bundle y del
+   paquete, JWT obligatorio y CORS con origen permitido y no autorizado.
+6. Validaciones, manejo de errores y carga: verificados por navegador y suite.
+7. Responsive: verificado en escritorio y a 375 px, también en modo oscuro.
+8. Calidad técnica: revisión Git, separación de servicios y suite sin fallos.
+9. Pruebas y evidencia: 200, 400 y 401 reales, fallos del proveedor simulados
+   y colección Postman actualizada.
+10. Arquitectura, decisiones, límites y valor: documentados en los README.
+11. Versión pública: ambos proyectos READY en Vercel.
+12. Presentación y participación de ambos integrantes: pendiente.
+
+GIT
+Backend: 14 archivos preparados. Frontend: 15 archivos preparados.
+Se excluyeron los .env reales, artefactos locales y lockfiles de pnpm ajenos
+al build de Vercel. git diff --cached --check pasó en ambos proyectos.
+No se crearon commits, no se cambió la identidad y no se hizo push.
+Mensajes sugeridos para contribuciones revisadas por sus autores:
+feat: agrega métricas y análisis Gemini a la API
+feat: integra gráficos y análisis Gemini en el resumen
